@@ -1,3 +1,5 @@
+package com.hrsystem.model;
+
 import java.math.BigDecimal;
 
 public class Employee {
