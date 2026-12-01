@@ -3,10 +3,14 @@ package com.hrsystem.model;
 import java.math.BigDecimal;
 
 public class Employee {
+    // Attributes
     private Long id;
     private String name;
     private String email;
     private BigDecimal baseSalary;
+
+    // Static attribute to generate unique IDs for each employee
+    private static Long nextId = 1L;
 
 // Getters and setters - id
     public Long getId() {
@@ -39,5 +43,18 @@ public class Employee {
     public void setBaseSalary(BigDecimal baseSalary) {
         this.baseSalary = baseSalary;
     }
-   
+
+    // Constructors
+    public Employee() {
+        this.id = nextId++;
+        
+    }
+        public Employee(String name, String email, BigDecimal baseSalary) {
+        this();
+        
+        this.name = name;
+        this.email = email;
+        this.baseSalary = baseSalary;
+    }
+    
 }
