@@ -26,7 +26,7 @@ public class Main {
         System.out.println("ID 1: " + employee1.getId());
         System.out.println();
         System.out.println("ID 2: " + employee2.getId());
-        System.out.println("Nome: " + employee2.getName());
+        System.out.println("Name: " + employee2.getName());
         System.out.println("Email: " + employee2.getEmail());
         System.out.println("Salary: " + employee2.getBaseSalary());
         System.out.println();
