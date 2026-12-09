@@ -8,16 +8,16 @@ public class Main {
     public static void main(String[] args) {
 
         Employee employee1 = new Employee();
-        
+
         Employee employee2 = new Employee(
                 "João",
                 "joao@email.com",
                 new BigDecimal("1500.00"));
         try {
             Employee employee3 = new Employee(
-                    "Carlos",
+                    "",
                     "carlos@email.com",
-                    new BigDecimal("-500.00"));
+                    new BigDecimal("1500.00"));
 
         } catch (IllegalArgumentException e) {
             System.out.println("Erro ao cadastrar funcionário: " + e.getMessage());
@@ -30,7 +30,6 @@ public class Main {
         System.out.println("Email: " + employee2.getEmail());
         System.out.println("Salary: " + employee2.getBaseSalary());
         System.out.println();
-              
-        
+
     }
 }

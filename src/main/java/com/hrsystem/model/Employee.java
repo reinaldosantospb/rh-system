@@ -17,19 +17,14 @@ public class Employee {
         return id;
     }
 
-    /**
-     * public void setId(Long id){
-     * this.id = id;
-     * }
-     */
-
-    // Getters and setters - name
-
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
+       if ( name == null || name.isBlank()) {
+        throw new IllegalArgumentException("Name cannot be null or blank,");
+       }
         this.name = name;
     }
 
@@ -49,7 +44,7 @@ public class Employee {
 
     public void setBaseSalary(BigDecimal baseSalary) {
 
-        if (baseSalary == null || baseSalary.compareTo(BigDecimal.ZERO)< 0){
+        if (baseSalary == null || baseSalary.compareTo(BigDecimal.ZERO) < 0){
             throw new IllegalArgumentException("Salary cannot be negative or null.");
         }
 
@@ -65,7 +60,7 @@ public class Employee {
     public Employee(String name, String email, BigDecimal baseSalary) {
         this();
 
-        this.name = name;
+        setName(name);
         this.email = email;
         setBaseSalary(baseSalary);
     }
