@@ -19,7 +19,7 @@ public class Main {
         try {
             Employee employee3 = new Employee(
                     "Carlos",
-                    "",
+                    "carlos@gmail",
                     new BigDecimal("1500.00"));
 
         } catch (IllegalArgumentException e) {
