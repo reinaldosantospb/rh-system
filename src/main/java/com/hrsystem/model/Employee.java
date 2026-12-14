@@ -23,7 +23,7 @@ public class Employee {
 
     public void setName(String name) {
        if ( name == null || name.isBlank()) {
-        throw new IllegalArgumentException("Name cannot be null or blank,");
+        throw new IllegalArgumentException("Name cannot be null or blank");
        }
         this.name = name;
     }
@@ -34,6 +34,9 @@ public class Employee {
     }
 
     public void setEmail(String email) {
+        if ( email == null || email.isBlank()) {
+            throw new IllegalArgumentException("Email cannot be null or blank");
+        }
         this.email = email;
     }
 
@@ -61,7 +64,7 @@ public class Employee {
         this();
 
         setName(name);
-        this.email = email;
+        setEmail(email);
         setBaseSalary(baseSalary);
     }
 

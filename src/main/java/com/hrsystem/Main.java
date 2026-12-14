@@ -6,17 +6,20 @@ import com.hrsystem.model.Employee;
 public class Main {
 
     public static void main(String[] args) {
-
+        // Employee 1
         Employee employee1 = new Employee();
 
+        // Employee 2
         Employee employee2 = new Employee(
-                "João",
-                "joao@email.com",
+                "João Silva",
+                "joaosilva@hotmail.com",
                 new BigDecimal("1500.00"));
+
+        // Employee 3   
         try {
             Employee employee3 = new Employee(
+                    "Carlos",
                     "",
-                    "carlos@email.com",
                     new BigDecimal("1500.00"));
 
         } catch (IllegalArgumentException e) {
