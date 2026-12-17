@@ -6,6 +6,7 @@ import com.hrsystem.model.Employee;
 public class Main {
 
     public static void main(String[] args) {
+
         // Employee 1
         Employee employee1 = new Employee();
 
@@ -15,7 +16,7 @@ public class Main {
                 "joaosilva@hotmail.com",
                 new BigDecimal("1500.00"));
 
-        // Employee 3   
+        // Employee 3
         try {
             Employee employee3 = new Employee(
                     "Carlos",
@@ -25,6 +26,10 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Erro ao cadastrar funcionário: " + e.getMessage());
         }
+
+        // Employee Polymorphism
+        Employee payable = employee2;
+        System.out.println("Amount to be paid: " + payable.calculateAmount());
 
         System.out.println("ID 1: " + employee1.getId());
         System.out.println();

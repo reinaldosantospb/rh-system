@@ -2,7 +2,7 @@ package com.hrsystem.model;
 
 import java.math.BigDecimal;
 
-public class Employee {
+public class Employee implements Payable {
     // Attributes
     private Long id;
     private String name;
@@ -71,6 +71,11 @@ public class Employee {
         setName(name);
         setEmail(email);
         setBaseSalary(baseSalary);
+    }
+
+    @Override
+    public BigDecimal calculateAmount() {
+        return baseSalary;
     }
 
 }
