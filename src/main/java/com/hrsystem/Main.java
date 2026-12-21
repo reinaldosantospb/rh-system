@@ -2,10 +2,19 @@ package com.hrsystem;
 
 import java.math.BigDecimal;
 import com.hrsystem.model.Employee;
+import com.hrsystem.model.Invoice;
+import com.hrsystem.model.Payable;
 
 public class Main {
 
     public static void main(String[] args) {
+
+        // Create an Envoice 1
+        Invoice invoice = new Invoice();
+        // Set the amount for the invoice
+        invoice.setAmount(new BigDecimal("250.00"));
+        //Use Payable reference
+        Payable invoicePayable = invoice;
 
         // Employee 1
         Employee employee1 = new Employee();
@@ -38,6 +47,10 @@ public class Main {
         System.out.println("Email: " + employee2.getEmail());
         System.out.println("Salary: " + employee2.getBaseSalary());
         System.out.println();
+
+        // Calculate amount for invoice
+        System.out.println("Invoice ID: " + invoice.getId());
+        System.out.println("Invoice amount: " + invoicePayable.calculateAmount());
 
     }
 }
