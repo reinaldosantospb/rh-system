@@ -4,10 +4,18 @@ import java.math.BigDecimal;
 import com.hrsystem.model.Employee;
 import com.hrsystem.model.Invoice;
 import com.hrsystem.model.Payable;
+import com.hrsystem.service.PayrollManagement;
+import com.hrsystem.model.ServicePayment;
 
 public class Main {
 
     public static void main(String[] args) {
+
+        PayrollManagement payrollManagement = new PayrollManagement();
+
+        ServicePayment servicePayment = new ServicePayment(
+            new BigDecimal("500.00")
+        );
 
         // Create an Envoice 1
         Invoice invoice = new Invoice();
@@ -51,6 +59,10 @@ public class Main {
         // Calculate amount for invoice
         System.out.println("Invoice ID: " + invoice.getId());
         System.out.println("Invoice amount: " + invoicePayable.calculateAmount());
+
+        payrollManagement.processPayment(employee2);
+        payrollManagement.processPayment(invoice);
+        payrollManagement.processPayment(servicePayment);
 
     }
 }
